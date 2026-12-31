@@ -1,0 +1,24 @@
+name: Auto Commit
+
+on:
+  schedule:
+    # GitHub Actions 使用 UTC 时间，02:00 对应北京时间上午 10:00
+    - cron: '0 2 * * *'
+  workflow_dispatch: # 允许手动点击运行测试
+
+permissions:
+  contents: write
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update log and commit
+        run: |
+          date >> update_log.txt
+          git config user.name "你的GitHub用户名"
+          git config user.email "你的GitHub绑定邮箱"
+          git add update_log.txt
+          git commit -m "chore: daily update"
+          git push
