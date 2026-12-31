@@ -17,8 +17,8 @@ jobs:
       - name: Update log and commit
         run: |
           date >> update_log.txt
-          git config user.name "你的GitHub用户名"
-          git config user.email "你的GitHub绑定邮箱"
+          git config user.name "Albert2Bob"
+          git config user.email "1743351620@qq.com"
           git add update_log.txt
           git commit -m "chore: daily update"
           git push
